@@ -92,3 +92,26 @@
   font-size: 14px;
   color: #374151;
 }
+
+.filter {
+  margin-bottom: 12px;
+}
+.tombol-abu {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+.pemasukan {
+  color: #16a34a;
+  font-weight: bold;
+}
+.pengeluaran {
+  color: #dc2626;
+  font-weight: bold;
+}
+.saldo {
+  font-size: 20px;
+  font-weight: bold;
+}
+.form-keuangan {
+  flex-wrap: wrap;
+}

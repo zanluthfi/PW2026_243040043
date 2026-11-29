@@ -5,6 +5,7 @@ import Kartu from "./Kartu";
 import Penghitung from "./Penghitung";
 import FormTugas from "./FormTugas";
 import ItemTugas from "./ItemTugas";
+import CatatanKeuangan from "./CatatanKeuangan";
 function App() {
   // // 1. State utama: daftar tugas (array berisi objek)
   // const [daftarTugas, setDaftarTugas] = useState([
@@ -23,6 +24,9 @@ function App() {
       { id: 2, judul: "Pelajari useState", selesai: false },
     ];
   });
+
+  // State filter
+  const [filter, setFilter] = useState("semua");
 
   // Efek A: dijalankan SEKALI saat App pertama kali tampil
   useEffect(() => {
@@ -58,8 +62,17 @@ function App() {
   const hapusTugas = (id) => {
     setDaftarTugas(daftarTugas.filter((tugas) => tugas.id !== id));
   };
+  // Hapus tugas selesai
+  const hapusSelesai = () => {
+    setDaftarTugas(daftarTugas.filter((tugas) => !tugas.selesai));
+  };
   // 5. Nilai turunan: dihitung dari state, tidak perlu state baru
   const jumlahSelesai = daftarTugas.filter((tugas) => tugas.selesai).length;
+  const tugasTampil = daftarTugas.filter((tugas) => {
+    if (filter === "belum") return !tugas.selesai;
+    if (filter === "selesai") return tugas.selesai;
+    return true;
+  });
   return (
     <div className="wadah">
       <h1 className="judul">Daftar Tugas Praktikum</h1>
@@ -74,14 +87,53 @@ function App() {
         <p className="ringkasan">
           {jumlahSelesai} dari {daftarTugas.length} tugas selesai
         </p>
-        {/* Conditional rendering dengan ternary: tampilkan pesan jika kosong */}
+        <div className="baris filter">
+          <button
+            className={
+              filter === "semua"
+                ? "tombol tombol-kecil"
+                : "tombol tombol-kecil tombol-abu"
+            }
+            onClick={() => setFilter("semua")}
+          >
+            Semua
+          </button>
+          <button
+            className={
+              filter === "belum"
+                ? "tombol tombol-kecil"
+                : "tombol tombol-kecil tombol-abu"
+            }
+            onClick={() => setFilter("belum")}
+          >
+            Belum Selesai
+          </button>
+          <button
+            className={
+              filter === "selesai"
+                ? "tombol tombol-kecil"
+                : "tombol tombol-kecil tombol-abu"
+            }
+            onClick={() => setFilter("selesai")}
+          >
+            Selesai
+          </button>
+        </div>
+        {jumlahSelesai > 0 && (
+          <button
+            className="tombol tombol-merah tombol-kecil"
+            onClick={hapusSelesai}
+          >
+            Hapus Semua yang Selesai
+          </button>
+        )}
         {daftarTugas.length === 0 ? (
           <p className="kosong">
             Belum ada tugas. Yuk tambahkan tugas pertamamu!
           </p>
         ) : (
           <ul className="daftar">
-            {daftarTugas.map((tugas) => (
+            {tugasTampil.map((tugas) => (
               <ItemTugas
                 key={tugas.id}
                 tugas={tugas}
@@ -92,6 +144,7 @@ function App() {
           </ul>
         )}
       </Kartu>
+      <CatatanKeuangan />
     </div>
   );
 }
