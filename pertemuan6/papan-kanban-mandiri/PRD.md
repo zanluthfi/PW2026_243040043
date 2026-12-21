@@ -17,6 +17,11 @@ berprioritas, memfilter status pengerjaan, dan menyimpan data secara otomatis di
 - Menampilkan badge warna prioritas (`Tinggi` merah, `Sedang` kuning, `Rendah` hijau).
 - Menampilkan pesan informatif jika daftar tugas pada filter tersebut kosong.
 
+### Iterasi 3: Pencarian Tugas (`src/components/TaskList.jsx`)
+- Input pencarian berdasarkan `title`, tidak membedakan huruf besar/kecil.
+- Bekerja bersama filter Semua/Aktif/Selesai.
+- Tampilkan pesan jika tidak ada hasil.
+
 ## 3. Kontrak Struktur Data (WAJIB DIPATUHI AI & PENGEMBANG)
 State array `tasks` di `src/App.jsx` menyimpan objek dengan kunci persis berikut:
 ```json

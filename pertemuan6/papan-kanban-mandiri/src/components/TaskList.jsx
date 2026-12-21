@@ -1,22 +1,37 @@
-// src/components/TaskList.jsx (Hasil Vibe Coding Terverifikasi)
 import { useState } from "react";
 
 function TaskList({ tasks, onToggleTask, onDeleteTask }) {
   const [filter, setFilter] = useState("Semua");
+  const [cari, setCari] = useState("");
 
   const filteredTasks = tasks.filter((task) => {
-    if (filter === "Aktif") return !task.completed;
-    if (filter === "Selesai") return task.completed;
-    return true;
+    const cocok = task.title.toLowerCase().includes(cari.trim().toLowerCase());
+    if (filter === "Aktif") return cocok && !task.completed;
+    if (filter === "Selesai") return cocok && task.completed;
+    return cocok;
   });
 
   const completedCount = tasks.filter((t) => t.completed).length;
 
   return (
     <div>
+      <div className="baris">
+        <input
+          className="input"
+          type="search"
+          placeholder="Cari tugas..."
+          value={cari}
+          onChange={(e) => setCari(e.target.value)}
+        />
+      </div>
+
       <div
         className="baris"
-        style={{ justifyContent: "space-between", alignItems: "center" }}
+        style={{
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginTop: "10px",
+        }}
       >
         <div className="baris">
           {["Semua", "Aktif", "Selesai"].map((status) => (
@@ -30,13 +45,13 @@ function TaskList({ tasks, onToggleTask, onDeleteTask }) {
             </button>
           ))}
         </div>
-        <span style={{ fontSize: "13px", color: "#4B5563" }}>
+        <span style={{ fontSize: "13px" }}>
           {completedCount} dari {tasks.length} selesai
         </span>
       </div>
 
       {filteredTasks.length === 0 ? (
-        <p className="kosong">Tidak ada tugas pada kategori ini.</p>
+        <p className="kosong">Tidak ada tugas yang cocok.</p>
       ) : (
         <ul className="daftar-tugas">
           {filteredTasks.map((task) => (
