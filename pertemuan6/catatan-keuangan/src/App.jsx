@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import "./App.css";
 import FormTransaksi from "./components/FormTransaksi";
 import DaftarTransaksi from "./components/DaftarTransaksi";
+import Ringkasan from "./components/Ringkasan";
 
 function App() {
   const [transaksi, setTransaksi] = useState(
@@ -18,6 +19,7 @@ function App() {
   return (
     <div className="wadah">
       <h1>Catatan Keuangan Pribadi</h1>
+      <Ringkasan transaksi={transaksi} />
       <div className="kartu">
         <FormTransaksi onTambah={tambah} />
       </div>
