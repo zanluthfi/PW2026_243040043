@@ -1,10 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import FormTransaksi from "./components/FormTransaksi";
+import DaftarTransaksi from "./components/DaftarTransaksi";
 
 function App() {
-  const [transaksi, setTransaksi] = useState([]);
+  const [transaksi, setTransaksi] = useState(
+    () => JSON.parse(localStorage.getItem("catatan-keuangan")) || [],
+  );
+
+  useEffect(() => {
+    localStorage.setItem("catatan-keuangan", JSON.stringify(transaksi));
+  }, [transaksi]);
+
   const tambah = (baru) => setTransaksi([...transaksi, baru]);
+  const hapus = (id) => setTransaksi(transaksi.filter((t) => t.id !== id));
 
   return (
     <div className="wadah">
@@ -12,7 +21,9 @@ function App() {
       <div className="kartu">
         <FormTransaksi onTambah={tambah} />
       </div>
-      <p>Jumlah transaksi: {transaksi.length}</p>
+      <div className="kartu">
+        <DaftarTransaksi transaksi={transaksi} onHapus={hapus} />
+      </div>
     </div>
   );
 }
